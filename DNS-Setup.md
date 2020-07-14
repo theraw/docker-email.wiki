@@ -1,4 +1,4 @@
-To work properly, you'll need to configure a number of DNS records for your Postal installation. Review the table below and create appropriate DNS records on your DNS server. You will need to enter the record names you choose in your `postal.yml` configuration file.
+To work properly, you'll need to configure a number of DNS records for your Postal installation. Review the table below and create appropriate DNS records on your DNS server. You will need to enter the record names you choose in your `/opt/postal/config/postal.yml` configuration file.
 
 For this documentation we will assume you have allocated some IP addresses:
 
