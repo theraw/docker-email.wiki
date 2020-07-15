@@ -3,7 +3,6 @@ To work properly, you'll need to configure a number of DNS records for your Post
 For this documentation we will assume you have allocated some IP addresses:
 
 * `192.168.1.3` - IPv4 address for management, SMTP and other traffic
-* `2a00:1234:abcd:1::3` - IPv6 address for management, SMTP and other traffic
 
 We will assume that you want to set up everything on the `mail.yourdomain.com` domain.
 
@@ -29,7 +28,7 @@ We will assume that you want to set up everything on the `mail.yourdomain.com` d
   rp.mail.yourdomain.com.      IN    TXT   "v=spf1 a mx include:spf.mail.yourdomain.com ~all"
   ```
 
-  In addition to these, you'll need to enter a DKIM record. This differs depending on your installation. When the installation is initialised a key will be generated automatically. You can see the appropriate value for this record by login to your container with `docker exec -it postal bash` and run `postal default-dkim-record`
+  In addition to these, you'll need to enter a DKIM record. This differs depending on your installation. When the installation is initialised a key will be generated automatically. You can see the appropriate value for this record by login to your container with `docker exec -it postal bash` and run `postal default-dkim-record; exit`
 
   ```
   postal._domainkey.rp.mail.yourdomain.com.      IN    TXT   "v=DKIM1; t=s; h=sha256; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzipajyThkwNmZs0cBjghowttXe1FhxplkBljpk90tzCfkFWJ+QHsUCNGmsFXhRALBol8cC4YHks5R9cjvGsphEM8C4jV2Nef5TxofAXuOpV5tbI0H3pBQY1cmP6I82VDAchsmfADCW/3XIFCPpYvnRFVlDnEQcuk4Ghl9LarhCZQqP8x7b38sPV6fcTrWL0HnNxEGAxRDiNWzGD1nEkp/m1o4STC7H8NvDbuZGkopmciDEE8cDxTbHGv7KRd72W5JewEx43nbtFUOEiv6D/otwT1xN2XF3JkOBtD3VcH+KB/zB6wwxJptNamw5kunskUoWwZwN488CpxxRF5tKPhCwIDAQAB;"
@@ -48,19 +47,3 @@ We will assume that you want to set up everything on the `mail.yourdomain.com` d
   ```
 
 ----
-
-In your `postal.yml` you should have something like that looks like the below,.
-
-```yaml
-dns:
-  mx_records:
-    - mail.yourdomain.com
-  smtp_server_hostname: mail.yourdomain.com
-  spf_include: spf.mail.yourdomain.com
-  return_path: rp.mail.yourdomain.com
-  route_domain: routes.mail.yourdomain.com
-  track_domain: track.mail.yourdomain.com
-  dkim_identifier: postal
-  domain_verify_prefix: postal-verification
-  custom_return_path_prefix: psrp
-```
